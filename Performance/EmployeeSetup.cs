@@ -1,4 +1,5 @@
 ﻿using Employment;
+using Employment.BankServices;
 using System;
 using System.Collections.Generic;
 using System.ComponentModel;
@@ -11,38 +12,58 @@ namespace Performance
 {
     public partial class EmployeeSetup : Form
     {
-        private Employee employee;
-        public EmployeeSetup(Employee emp, string title)
+        public string EmployeeName;
+        public double BaseSalary;
+        public Position Position;
+        public IBankService BankService;
+        private IReadOnlyList<Position> availablePositions;
+        private IReadOnlyList<IBankService> availableBanks;
+        public EmployeeSetup(string formTitle, string name, int salary, IBankService service, IReadOnlyList<Position> availablePositions, IReadOnlyList<IBankService> availableBanks)
         {
             InitializeComponent();
-            employee = emp;
-            NameEmployee.Text = emp.Name;
-            SalaryEmployee.Text = emp.BaseSalary.ToString();
-            foreach (BankType i in Enum.GetValues(typeof(BankType)))
+            this.availableBanks = availableBanks;
+            this.availablePositions = availablePositions;
+
+            NameEmployee.Text = name;
+            SalaryEmployee.Text = salary.ToString();
+            foreach (var bank in availableBanks)
             {
-                BankEmployee.Items.Add(i.ToString());
+                BankEmployee.Items.Add(bank.Name);
             }
 
-            BankEmployee.SelectedItem = employee.BankService.Name;
-            Text = title;
+            BankEmployee.SelectedItem = service.Name;
+            Text = formTitle;
+
+            foreach(var position in availablePositions)
+            {
+                PositionEmployee.Items.Add(position.Name);
+            }
+            PositionEmployee.SelectedIndex = 0;
         }
 
         private void Accept_Click(object sender, EventArgs e)
         {
-            if (NameEmployee.Text.Trim() != string.Empty && int.TryParse(SalaryEmployee.Text, out int salary))
+            ValidationResult result = InputValidation.ValidateText(NameEmployee.Text, out string name);
+            if (result.IsValid)
             {
-                employee.Name = NameEmployee.Text;
-                employee.BaseSalary = salary;
-
-                if (employee.BankService.Name != BankEmployee.SelectedItem.ToString())
+                result = InputValidation.ValidateDouble(SalaryEmployee.Text, out double baseSalary);
+                if (result.IsValid)
                 {
-                    if(Enum.TryParse(BankEmployee.SelectedItem.ToString(), true, out BankType type))
-                    {
-                        employee.BankService = new Supervision().GetBank(type);
-                    }
-                }
+                    Name = name;
+                    BaseSalary = baseSalary;
+                    Position = availablePositions[PositionEmployee.SelectedIndex];
+                    BankService = availableBanks[BankEmployee.SelectedIndex];
 
-                DialogResult = DialogResult.OK;
+                    DialogResult = DialogResult.OK;
+                }
+                else
+                {
+                    MessageBox.Show(result.Message, "Ошибка валидации");
+                }
+            }
+            else
+            {
+                MessageBox.Show(result.Message, "Ошибка валидации");
             }
         }
 

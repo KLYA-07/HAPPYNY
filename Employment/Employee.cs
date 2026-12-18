@@ -1,4 +1,6 @@
-﻿using System;
+﻿using Employment.BankServices;
+using Employment.Decorators;
+using System;
 using System.Collections.Generic;
 using System.Dynamic;
 using System.Text;
@@ -20,6 +22,14 @@ namespace Employment
         public double CaculateSalary()
         {
             return BankService.CalculateSalary(BaseSalary);
+        }
+        public virtual bool HasDecorator<T>() where T : EmployeeDecorator
+        {
+            return false;
+        }
+        public virtual Employee NoDecorator<T>() where T : EmployeeDecorator
+        {
+            return this;
         }
     }
 }

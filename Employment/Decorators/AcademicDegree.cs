@@ -2,7 +2,7 @@
 using System.Collections.Generic;
 using System.Text;
 
-namespace Employment
+namespace Employment.Decorators
 {
     public class AcademicDegree : EmployeeDecorator
     {
@@ -18,7 +18,7 @@ namespace Employment
 
         public override string GetInfo()
         {
-            return Employee.GetInfo() + $"\nУЧЕНАЯ СТЕПЕНЬ:\n\tОбласть наук: {ScienceArea}\n\tТема диссертационной работы: {DissertationTitle}\n\tГод защиты: {Year}";
+            return Employee.GetInfo() + $"\nУЧЕНАЯ СТЕПЕНЬ:\n  Область наук: {ScienceArea}\n  Тема диссертационной работы: {DissertationTitle}\n  Год защиты: {Year}";
         }
     }
 }

@@ -1,4 +1,5 @@
 <Solution>
   <Project Path="Employment/Employment.csproj" />
   <Project Path="Performance/Performance.csproj" />
+  <Project Path="Validation/Validation.csproj" />
 </Solution>

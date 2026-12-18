@@ -2,7 +2,7 @@
 using System.Collections.Generic;
 using System.Text;
 
-namespace Employment
+namespace Employment.BankServices
 {
     public class Sberbank: IBankService
     {

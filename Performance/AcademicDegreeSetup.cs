@@ -1,4 +1,5 @@
-﻿using System;
+﻿using Employment;
+using System;
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.Data;
@@ -10,76 +11,59 @@ namespace Performance
 {
     public partial class AcademicDegreeSetup : Form
     {
-        public string DeSpector
-        {
-            get
-            {
-                return DegreeSpector.Text;
-            }
-        }
-        public string DeTheme
-        {
-            get
-            {
-                return DegreeTheme.Text;
-            }
-        }
-        public int DeYear
-        {
-            get
-            {
-                if (int.TryParse(DegreeYear.Text, out int result) && result > 0 && result <= DateTime.Now.Year)
-                {
-                    return result;
-                }
-                else
-                {
-                    return 0;
-                }
-            }
-        }
+        public string DissertationTitle;
+        public int Year;
+        public string ScienceArea;
 
-        public AcademicDegreeSetup(string title)
+        public AcademicDegreeSetup(string title, string dissertationTitle, int year, string scienceArea)
         {
             InitializeComponent();
             Text = title;
 
-            DegreeSpector.Text = "Культурология";
-            DegreeTheme.Text = "Смешарики как самое смелое и прекрасное высказывание на все времена";
-            DegreeYear.Text = "2007";
+            DegreeSpector.Text = scienceArea;
+            DegreeTheme.Text = dissertationTitle;
+            DegreeYear.Text = year.ToString();
         }
 
         private void ApplyButton_Click(object sender, EventArgs e)
         {
-            if (DegreeSpector.Text.Trim() == "")
+            ValidationResult result = InputValidation.ValidateText(DegreeSpector.Text, out string scienceArea);
+            if (result.IsValid)
             {
-                MessageBox.Show("Введите область науки", "Внимание!");
+                result = InputValidation.ValidateText(DegreeTheme.Text, out string dissertationTitle);
 
-            }
-            else
-            {
-                if (DegreeTheme.Text.Trim() == "")
+                if (result.IsValid)
                 {
-                    MessageBox.Show("Введите тему дисертации", "Внимание!");
-                }
-                else
-                {
-                    if (DegreeYear.Text.Trim() != "")
+                    result = InputValidation.ValidateInt(DegreeYear.Text, out int year);
+
+                    if (result.IsValid)
                     {
-                        if (!int.TryParse(DegreeYear.Text, out int result) && result > 0 && result < DateTime.Now.Year)
+                        if(year >= 1900 && year <= DateTime.Now.Year)
                         {
-                            MessageBox.Show("Для года введите число.\nЭто также должен быть подлинный год.", "Внимание!");
+                            DissertationTitle = dissertationTitle;
+                            Year = year;
+                            ScienceArea = scienceArea;
+
+                            DialogResult = DialogResult.OK;
                         }
                         else
                         {
-                            DialogResult = DialogResult.OK;
+                            MessageBox.Show($"Год сертификата должен быть от 1900 до {DateTime.Now.Year}", "Ошибка валидации");
                         }
                     }
                     else
                     {
-                        MessageBox.Show("Поле года не может быть пустым", "Внимание!");
+                        MessageBox.Show(result.Message, "Ошибка валидации");
                     }
                 }
+                else
+                {
+                    MessageBox.Show(result.Message, "Ошибка валидации");
+                }
+            }
+            else
+            {
+                MessageBox.Show(result.Message, "Ошибка валидации");
             }
         }
     }

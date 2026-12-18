@@ -1,67 +1,48 @@
 ﻿using Employment;
-using System;
-using System.Collections.Generic;
-using System.ComponentModel;
-using System.Data;
-using System.Drawing;
-using System.Text;
-using System.Windows.Forms;
 
 namespace Performance
 {
     
     public partial class EngSertificateSetup : Form
     {
-        public string SerName
-        {
-            get
-            {
-                return SertificateName.Text;
-            }
-        }
-        public int SerYear { get
-            {
-                if(int.TryParse(SertificateYear.Text, out int result) && result>0 && result<=DateTime.Now.Year)
-                {
-                    return result;
-                }
-                else
-                {
-                    return 0;
-                }
-            } }
-        public EngSertificateSetup(string title)
+        public string ExaminationTitle;
+        public int YearOfSertificate;
+        public EngSertificateSetup(string title, string examinationTitle, int yearOfSertificate)
         {
             InitializeComponent();
             Text = title;
 
-            SertificateName.Text = "Сертификат Лондонского общества любителей бульдогов";
-            SertificateYear.Text = "1900";
+            SertificateName.Text = examinationTitle;
+            SertificateYear.Text = yearOfSertificate.ToString();
         }
         private void ApplySertificate_Click(object sender, EventArgs e)
         {
-            if (SertificateName.Text.Trim()=="")
+            ValidationResult result = InputValidation.ValidateText(SertificateName.Text, out string examinationTitle);
+            if (result.IsValid)
             {
-                MessageBox.Show("Введите название", "Внимание!");
-                
-            }
-            else
-            {
-                if(SertificateYear.Text.Trim() != "")
+                result = InputValidation.ValidateInt(SertificateYear.Text, out int yearOfSertificate);
+                if (result.IsValid)
                 {
-                    if (!int.TryParse(SertificateYear.Text, out int result) && result > 0 && result < DateTime.Now.Year)
+                    if(yearOfSertificate >= 1900 && yearOfSertificate <= DateTime.Now.Year)
                     {
-                        MessageBox.Show("Для года введите число.\nЭто также должен быть подлинный год.", "Внимание!");
+                        ExaminationTitle = examinationTitle;
+                        YearOfSertificate = yearOfSertificate;
+
+                        DialogResult = DialogResult.OK;
                     }
                     else
                     {
-                        DialogResult = DialogResult.OK;
+                        MessageBox.Show($"Год сертификата должен быть от 1900 до {DateTime.Now.Year}", "Ошибка валидации");
                     }
                 }
                 else
                 {
-                    MessageBox.Show("Поле года не может быть пустым", "Внимание!");
+                    MessageBox.Show(result.Message, "Ошибка валидации");
                 }
+            }
+            else
+            {
+                MessageBox.Show(result.Message, "Ошибка валидации");
             }
         }
     }

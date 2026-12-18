@@ -2,7 +2,7 @@
 using System.Collections.Generic;
 using System.Text;
 
-namespace Employment
+namespace Employment.Decorators
 {
     public class IntermediateEnglishSertificate: EmployeeDecorator
     {
@@ -16,7 +16,7 @@ namespace Employment
 
         public override string GetInfo()
         {
-            return Employee.GetInfo() + $"\nСЕРТИФИКАТ ЗНАНИЯ АНГЛИЙСКОГО (УРОВЕНЬ INTERMEDIATE):\n\tНаименование сертификата: {ExaminationTitle}\n\tГод: {YearOfSertificate}";
+            return Employee.GetInfo() + $"\nСЕРТИФИКАТ ЗНАНИЯ АНГЛИЙСКОГО (УРОВЕНЬ INTERMEDIATE):\n  Наименование сертификата: {ExaminationTitle}\n  Год: {YearOfSertificate}";
         }
     }
 }
