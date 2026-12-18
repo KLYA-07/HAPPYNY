@@ -12,7 +12,7 @@ namespace Employment
         }
         public override string GetInfo()
         {
-            return "Инженер";
+            return "Должность: Инженер";
         }
     }
 }

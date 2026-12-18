@@ -16,7 +16,7 @@ namespace Employment
 
         public override string GetInfo()
         {
-            return Employee.GetInfo() + $"\nСЕРТИФИКАТ ЗНАНИЯ АНГЛИЙСКОГО (УРОВЕНЬ INTERMEDIATE):\n\tНаименование сертификата: {ExaminationTitle}\n\tУровень: {YearOfSertificate}";
+            return Employee.GetInfo() + $"\nСЕРТИФИКАТ ЗНАНИЯ АНГЛИЙСКОГО (УРОВЕНЬ INTERMEDIATE):\n\tНаименование сертификата: {ExaminationTitle}\n\tГод: {YearOfSertificate}";
         }
     }
 }
