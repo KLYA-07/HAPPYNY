@@ -9,5 +9,9 @@ namespace Employment
         public Sberbank(string name): base(name)
         {
         }
+        public override double CalculateSalary(double baseSalary)
+        {
+            return base.CalculateSalary(baseSalary)*0.99;
+        }
     }
 }

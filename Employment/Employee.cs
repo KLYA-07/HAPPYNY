@@ -16,13 +16,13 @@ namespace Employment
             BaseSalary = baseSalary;
             BankService = bankService;
         }
-        public string GetInfo()
+        public virtual string GetInfo()
         {
             return"";
         }
         public double CaculateSalary()
         {
-            return 1.2;
+            return BankService.CalculateSalary(BaseSalary);
         }
     }
 }

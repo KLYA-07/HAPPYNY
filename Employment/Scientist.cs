@@ -10,5 +10,9 @@ namespace Employment
         {
 
         }
+        public override string GetInfo()
+        {
+            return "Ученный";
+        }
     }
 }

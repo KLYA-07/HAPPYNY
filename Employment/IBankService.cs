@@ -10,7 +10,7 @@ namespace Employment
         public IBankService(string name) {
             Name = name;
         }
-        public double CalculateSalary(double baseSalary)
+        public virtual double CalculateSalary(double baseSalary)
         {
             return baseSalary;
         }
