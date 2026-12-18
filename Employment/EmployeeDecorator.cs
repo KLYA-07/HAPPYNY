@@ -2,10 +2,10 @@
 
 namespace Employment
 {
-    public class EmployeeDecorator: Employee
+    public abstract class EmployeeDecorator: Employee
     {
-        public Employee Employee { get; set; }
-        public EmployeeDecorator(Employee employee): base("name", 2, employee.BankService)
+        protected Employee Employee { get; set; }
+        public EmployeeDecorator(Employee employee): base(employee.Name, employee.BaseSalary, employee.BankService)
         {
             Employee = employee;
         }

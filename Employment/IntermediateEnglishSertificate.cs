@@ -7,10 +7,16 @@ namespace Employment
     public class IntermediateEnglishSertificate: EmployeeDecorator
     {
         public string ExaminationTitle { get; set; }
-        public int YearofSertificat {  get; set; }
-        public IntermediateEnglishSertificate(Employee employee) : base(employee)
+        public int YearOfSertificate {  get; set; }
+        public IntermediateEnglishSertificate(Employee employee, string examinationTitle, int yearOfSertificate) : base(employee)
         {
+            ExaminationTitle = examinationTitle;
+            YearOfSertificate = yearOfSertificate;
+        }
 
+        public override string GetInfo()
+        {
+            return Employee.GetInfo() + $"\nСЕРТИФИКАТ ЗНАНИЯ АНГЛИЙСКОГО (УРОВЕНЬ INTERMEDIATE):\n\tНаименование сертификата: {ExaminationTitle}\n\tУровень: {YearOfSertificate}";
         }
     }
 }

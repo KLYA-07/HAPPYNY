@@ -12,7 +12,7 @@ namespace Employment
         }
         public override double CalculateSalary(double baseSalary)
         {
-            return base.CalculateSalary(baseSalary)*0.985;
+            return base.CalculateSalary(baseSalary) * 0.985;
         }
     }
 }

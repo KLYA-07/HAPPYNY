@@ -5,7 +5,7 @@ using System.Text;
 
 namespace Employment
 {
-    public class Employee
+    public abstract class Employee
     {
         public string Name { get; set; }
         public double BaseSalary { get; set; }
@@ -16,10 +16,7 @@ namespace Employment
             BaseSalary = baseSalary;
             BankService = bankService;
         }
-        public virtual string GetInfo()
-        {
-            return"";
-        }
+        public abstract string GetInfo();
         public double CaculateSalary()
         {
             return BankService.CalculateSalary(BaseSalary);
