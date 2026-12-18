@@ -9,9 +9,11 @@ namespace Employment
 {
     public abstract class Employee
     {
-        public string Name { get; set; }
-        public double BaseSalary { get; set; }
-        public IBankService BankService { get; set; }
+        public virtual string Name { get; set; }
+        public virtual double BaseSalary { get; set; }
+        public virtual IBankService BankService { get; set; }
+
+        public Employee() { }
         public Employee(string name, double baseSalary, IBankService bankService)
         {
             Name = name;
