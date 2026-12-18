@@ -27,20 +27,10 @@ namespace Employment
         {
             employee.BankService = bankService;
         }
-
-        public bool HasEnglishSertificate(Employee employee)
-        {
-            return employee.HasDecorator<IntermediateEnglishSertificate>();
-        }
         public Employee AddEnglishSertificate(Employee employee, string examinationTitle, int yearOfSertificate)
         {
             Employee clear = employee.NoDecorator<IntermediateEnglishSertificate>();
             return new IntermediateEnglishSertificate(clear, examinationTitle, yearOfSertificate);
-        }
-
-        public bool HasAcademicDegree(Employee employee, string dissertationTitle, int year, string scienceArea)
-        {
-            return employee.HasDecorator<AcademicDegree>();
         }
         public Employee AddAcademicDegree(Employee employee, string dissertationTitle, int year, string scienceArea)
         {
