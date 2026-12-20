@@ -1,12 +1,8 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Text;
-
-namespace Employment.BankServices
+﻿namespace Employment.BankServices
 {
-    public static class BankServicesCatalog
+    internal static class BankServicesCatalog
     {
-        public static IReadOnlyList<IBankService> AvailbaleBankServices
+        internal static IReadOnlyList<IBankService> AvailbaleBankServices
         {
             get
             {

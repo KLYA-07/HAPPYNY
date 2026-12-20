@@ -20,7 +20,7 @@ namespace Employment
 
         public Employee CreateEmployee(EmployeePosition position, string name, double baseSalary, IBankService bankService)
         {
-            return EmployeeFactory.GetEmployee(position, name, baseSalary, bankService);
+            return EmployeeFactory.CreateEmployee(position, name, baseSalary, bankService);
         }
 
         public void ChangeBankService(Employee employee, IBankService bankService)

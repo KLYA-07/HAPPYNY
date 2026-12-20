@@ -5,21 +5,23 @@ using System.Text;
 
 namespace Employment
 {
-    public static class EmployeeFactory
+    internal static class EmployeeFactory
     {
-        public static IReadOnlyList<Position> AvailablePositions
+        internal static IReadOnlyList<Position> AvailablePositions
         {
             get
             {
-                return new List<Position>()
-                {
-                    new Position(EmployeePosition.Manager, "Менеджер"),
-                    new Position(EmployeePosition.Engineer, "Инженер"),
-                    new Position(EmployeePosition.Scientist, "Учёный")
-                };
+                return availablePositions;
             }
         }
-        public static Employee GetEmployee(EmployeePosition type, string name, double baseSalary, IBankService bankService)
+
+        private static IReadOnlyList<Position> availablePositions = new List<Position>()
+        {
+             new Position(EmployeePosition.Manager, "Менеджер"),
+             new Position(EmployeePosition.Engineer, "Инженер"),
+             new Position(EmployeePosition.Scientist, "Учёный")
+        };
+        internal static Employee CreateEmployee(EmployeePosition type, string name, double baseSalary, IBankService bankService)
         {
             switch (type)
             {
@@ -30,7 +32,7 @@ namespace Employment
                 case EmployeePosition.Manager:
                     return new Manager(name, baseSalary, bankService);
                 default:
-                    return null;
+                    throw new ArgumentOutOfRangeException(nameof(type), type, "Неизвестная должность");
             }
         }
     }
