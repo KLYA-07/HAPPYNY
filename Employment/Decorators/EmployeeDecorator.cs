@@ -1,10 +1,15 @@
 ﻿using Employment.BankServices;
-using System.Xml.Linq;
 
 namespace Employment.Decorators
 {
-    public abstract class EmployeeDecorator: Employee
+    /// <summary>
+    /// Базовый декоратор сотрудника, оборачивающий исходный объект.
+    /// </summary>
+    public abstract class EmployeeDecorator : Employee
     {
+        /// <summary>
+        /// Имя сотрудника.
+        /// </summary>
         public override string Name
         {
             get
@@ -16,6 +21,10 @@ namespace Employment.Decorators
                 Employee.Name = value;
             }
         }
+
+        /// <summary>
+        /// Базовая зарплата сотрудника.
+        /// </summary>
         public override double BaseSalary
         {
             get
@@ -27,6 +36,10 @@ namespace Employment.Decorators
                 Employee.BaseSalary = value;
             }
         }
+
+        /// <summary>
+        /// Банковский сервис сотрудника.
+        /// </summary>
         public override IBankService BankService
         {
             get
@@ -39,21 +52,18 @@ namespace Employment.Decorators
             }
         }
 
+        /// <summary>
+        /// Обёрнутый сотрудник.
+        /// </summary>
         protected Employee Employee { get; set; }
-        public EmployeeDecorator(Employee employee)
+
+        /// <summary>
+        /// Создаёт декоратор для указанного сотрудника.
+        /// </summary>
+        /// <param name="employee">Сотрудник, который оборачивается декоратором.</param>
+        internal EmployeeDecorator(Employee employee)
         {
             Employee = employee;
-        }
-
-        public override bool HasDecorator<T>()
-        {
-            return this is T || Employee.HasDecorator<T>();
-        }
-
-        public override Employee NoDecorator<T>()
-        {
-            Employee = Employee.NoDecorator<T>();
-            return (this is T) ? Employee : this;
         }
     }
 }

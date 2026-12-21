@@ -1,22 +1,39 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Text;
-
-namespace Employment.Decorators
+﻿namespace Employment.Decorators
 {
-    public class IntermediateEnglishSertificate: EmployeeDecorator
+    /// <summary>
+    /// Декоратор, добавляющий сотруднику сертификат знания английского языка уровня Intermediate.
+    /// </summary>
+    public class IntermediateEnglishSertificate : EmployeeDecorator
     {
+        /// <summary>
+        /// Наименование сертификата.
+        /// </summary>
         public string ExaminationTitle { get; set; }
-        public int YearOfSertificate {  get; set; }
-        public IntermediateEnglishSertificate(Employee employee, string examinationTitle, int yearOfSertificate) : base(employee)
+
+        /// <summary>
+        /// Год получения сертификата.
+        /// </summary>
+        public int YearOfSertificate { get; set; }
+
+        /// <summary>
+        /// Создаёт декоратор сертификата английского языка для указанного сотрудника.
+        /// </summary>
+        /// <param name="employee">Сотрудник, к которому добавляется сертификат.</param>
+        /// <param name="examinationTitle">Наименование сертификата.</param>
+        /// <param name="yearOfSertificate">Год получения сертификата.</param>
+        internal IntermediateEnglishSertificate(Employee employee, string examinationTitle, int yearOfSertificate) : base(employee)
         {
             ExaminationTitle = examinationTitle;
             YearOfSertificate = yearOfSertificate;
         }
 
+        /// <summary>
+        /// Возвращает информацию о сотруднике с добавлением данных о сертификате английского языка.
+        /// </summary>
+        /// <returns>Строка с информацией о сотруднике и его сертификате английского языка.</returns>
         public override string GetInfo()
         {
-            return Employee.GetInfo() + $"\nСЕРТИФИКАТ ЗНАНИЯ АНГЛИЙСКОГО (УРОВЕНЬ INTERMEDIATE):\n  Наименование сертификата: {ExaminationTitle}\n  Год: {YearOfSertificate}";
+            return Employee.GetInfo() + $"\n\nСЕРТИФИКАТ ЗНАНИЯ АНГЛИЙСКОГО (УРОВЕНЬ INTERMEDIATE):\n  Наименование сертификата: {ExaminationTitle}\n  Год: {YearOfSertificate}";
         }
     }
 }

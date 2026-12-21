@@ -1,11 +1,16 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Text;
-
-namespace Employment
+﻿namespace Employment
 {
+    /// <summary>
+    /// Проверка корректности введённых пользователем данных.
+    /// </summary>
     public static class InputValidation
     {
+        /// <summary>
+        /// Проверяет текстовое значение на пустоту и возвращает его без пробелов по краям.
+        /// </summary>
+        /// <param name="text">Входной текст для проверки.</param>
+        /// <param name="value">Очищенное значение текста, если проверка успешна.</param>
+        /// <returns>Результат проверки.</returns>
         public static ValidationResult ValidateText(string text, out string value)
         {
             if (string.IsNullOrEmpty(text.Trim()))
@@ -20,6 +25,12 @@ namespace Employment
             }
         }
 
+        /// <summary>
+        /// Проверяет значение как целое неотрицательное число.
+        /// </summary>
+        /// <param name="text">Входной текст для проверки.</param>
+        /// <param name="value">Полученное целое число, если проверка успешна.</param>
+        /// <returns>Результат проверки.</returns>
         public static ValidationResult ValidateInt(string text, out int value)
         {
             string stringValue = string.Empty;
@@ -44,6 +55,12 @@ namespace Employment
             }
         }
 
+        /// <summary>
+        /// Проверяет значение как неотрицательное число с плавающей точкой.
+        /// </summary>
+        /// <param name="text">Входной текст для проверки.</param>
+        /// <param name="value">Полученное число с плавающей точкой, если проверка успешна.</param>
+        /// <returns>Результат проверки.</returns>
         public static ValidationResult ValidateDouble(string text, out double value)
         {
             string stringValue = string.Empty;

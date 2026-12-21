@@ -1,18 +1,20 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Text;
-
-namespace Employment.BankServices
+﻿namespace Employment.BankServices
 {
-    public class IBankService
+    /// <summary>
+    /// Интерфейс банковского сервиса для расчёта зарплаты.
+    /// </summary>
+    public interface IBankService
     {
+        /// <summary>
+        /// Название банковского сервиса.
+        /// </summary>
         public string Name { get; set; }
-        public IBankService(string name) {
-            Name = name;
-        }
-        public virtual double CalculateSalary(double baseSalary)
-        {
-            return baseSalary;
-        }
+
+        /// <summary>
+        /// Рассчитывает итоговую зарплату с учётом комиссии сервиса.
+        /// </summary>
+        /// <param name="baseSalary">Базовая зарплата сотрудника.</param>
+        /// <returns>Итоговая зарплата после вычета комиссии.</returns>
+        public double CalculateSalary(double baseSalary);
     }
 }

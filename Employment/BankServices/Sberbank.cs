@@ -1,17 +1,20 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Text;
-
-namespace Employment.BankServices
+﻿namespace Employment.BankServices
 {
-    public class Sberbank: IBankService
+    public class Sberbank : IBankService
     {
-        public Sberbank(string name): base(name)
+        public string Name { get; set; }
+
+        /// <summary>
+        /// Создаёт экземпляр сервиса Сбербанка с указанным названием.
+        /// </summary>
+        internal Sberbank(string name)
         {
+            Name = name;
         }
-        public override double CalculateSalary(double baseSalary)
+
+        public double CalculateSalary(double baseSalary)
         {
-            return base.CalculateSalary(baseSalary) * 0.99;
+            return baseSalary * 0.99;
         }
     }
 }
